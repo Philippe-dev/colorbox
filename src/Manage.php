@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @brief Colorbox, a plugin for Dotclear 2
  *
@@ -339,7 +340,7 @@ class Manage
                         ->class('classic')
                         ->items([
                             (new Label(__('Store personnal CSS and image files in:'), Label::OUTSIDE_TEXT_BEFORE)),
-                            (new Radio(['colorbox_user_files', 'colorbox_user_files-1'], (bool)$settings->colorbox_user_files))
+                            (new Radio(['colorbox_user_files', 'colorbox_user_files-1'], (bool) $settings->colorbox_user_files))
                                 ->value(true)
                                 ->label(new Label(__('public folder'), Label::IL_FT)),
                             (new Radio(['colorbox_user_files', 'colorbox_user_files-2'], (bool) !$settings->colorbox_user_files))
