@@ -159,9 +159,7 @@ class Manage
         App::backend()->page()->openModule(
             My::name(),
             App::backend()->page()->jsPageTabs(App::backend()->default_tab) .
-            App::backend()->page()->jsConfirmClose('modal-form') .
-            App::backend()->page()->jsConfirmClose('zoom-form') .
-            App::backend()->page()->jsConfirmClose('advanced-form') .
+            App::backend()->page()->jsConfirmClose('modal-form', 'zoom-form', 'advanced-form') .
             '<script>' .
             '$(document).ready(function() {' .
                 '$("input[type=radio][name=colorbox_theme]").click(function() {' .
