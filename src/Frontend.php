@@ -52,7 +52,8 @@ class Frontend
         My::cssLoad('colorbox_common.css') .
         My::cssLoad('/themes/' . $settings->colorbox_theme . '/colorbox_theme.css');
 
-        $system = App::blog()->settings()->get('system');
+        $system   = App::blog()->settings()->get('system');
+        $user_css = $settings->colorbox_theme . '/colorbox_user.css';
 
         if ($settings->colorbox_user_files) {
             $colorbox_user_path = $system->getStr('public_path', false) . '/colorbox/themes/';
@@ -63,11 +64,9 @@ class Frontend
             $colorbox_user_url  = App::blog()->url() . '?tf=' . $system->getStr('theme_url', false) . '/colorbox/themes/';
         }
 
-        $theme_css = $settings->colorbox_theme . '/colorbox_user.css';
-
-        if (file_exists(Path::fullFromRoot($colorbox_user_path . $theme_css, DC_ROOT))) {
+        if (file_exists(Path::fullFromRoot($colorbox_user_path . $user_css, DC_ROOT))) {
             echo
-            '<link rel="stylesheet" type="text/css" href="' . $colorbox_user_url . $theme_css . '">' . "\n";
+            '<link rel="stylesheet" type="text/css" href="' . $colorbox_user_url . $user_css . '">' . "\n";
         }
     }
 
