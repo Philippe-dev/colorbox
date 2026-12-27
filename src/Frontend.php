@@ -53,23 +53,23 @@ class Frontend
         My::cssLoad('/themes/' . $settings->colorbox_theme . '/colorbox_theme.css');
 
         if ($settings->colorbox_user_files) {
-            $public_path        = App::blog()->public_path;
-            $public_url         = App::blog()->settings->system->public_url;
+            $public_path        = App::blog()->settings()->get('system')->getStr('public_path', false);
+            $public_url         = App::blog()->settings()->get('system')->getStr('public_url', false);
             $colorbox_user_path = $public_path . '/colorbox/themes/';
             $colorbox_user_url  = $public_url . '/colorbox/themes/';
 
-            if (file_exists($colorbox_user_path . $settings->colorbox_theme . '/colorbox_user.css')) {
+            if (file_exists(Path::fullFromRoot($colorbox_user_path . $settings->colorbox_theme . '/colorbox_user.css', DC_ROOT))) {
                 echo
                 '<link rel="stylesheet" type="text/css" href="' . $colorbox_user_url . $settings->colorbox_theme . '/colorbox_user.css">' . "\n";
             }
         } else {
-            $theme_path         = Path::fullFromRoot(App::blog()->settings->system->themes_path . '/' . App::blog()->settings->system->theme, DC_ROOT);
-            $theme_url          = App::blog()->settings->system->themes_url . '/' . App::blog()->settings->system->theme;
-            $colorbox_user_path = $theme_path . '/colorbox/themes/' . $settings->colorbox_theme . '/colorbox_user.css';
-            $colorbox_user_url  = $theme_url . '/colorbox/themes/' . $settings->colorbox_theme . '/colorbox_user.css';
-            if (file_exists($colorbox_user_path)) {
+            $theme_path         = App::blog()->settings()->get('system')->getStr('themes_path', false) . '/' . App::blog()->settings()->get('system')->getStr('theme', false);
+            $theme_url          = App::blog()->settings()->get('system')->getStr('theme_url', false);
+            $colorbox_user_path = $theme_path . '/colorbox/themes/';
+            $colorbox_user_url  = App::blog()->url() . '?tf=' . $theme_url . '/colorbox/themes/';
+            if (file_exists(Path::fullFromRoot($colorbox_user_path . $settings->colorbox_theme . '/colorbox_user.css', DC_ROOT))) {
                 echo
-                '<link rel="stylesheet" type="text/css" href="' . $colorbox_user_url . '">' . "\n";
+                '<link rel="stylesheet" type="text/css" href="' . $colorbox_user_url . $settings->colorbox_theme . '/colorbox_user.css">' . "\n";
             }
         }
     }
