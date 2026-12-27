@@ -64,6 +64,7 @@ class Frontend
         }
 
         $theme_css = $settings->colorbox_theme . '/colorbox_user.css';
+
         if (file_exists(Path::fullFromRoot($colorbox_user_path . $theme_css, DC_ROOT))) {
             echo
             '<link rel="stylesheet" type="text/css" href="' . $colorbox_user_url . $theme_css . '">' . "\n";
