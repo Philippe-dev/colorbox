@@ -15,6 +15,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Plugin\colorbox;
 
+
 use Dotclear\App;
 use Dotclear\Core\Backend\Favorites;
 use Dotclear\Helper\Process\TraitProcess;
