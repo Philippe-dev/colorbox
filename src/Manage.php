@@ -175,8 +175,8 @@ class Manage
 
         echo App::backend()->page()->breadcrumb(
             [
-                Html::escapeHTML(App::blog()->name) => '',
-                My::name()                          => '',
+                Html::escapeHTML(App::blog()->name()) => '',
+                __('Colorbox')                   => '',
             ]
         ) .
         App::backend()->notices()->getNotices();
