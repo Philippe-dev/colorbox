@@ -59,8 +59,7 @@ class Frontend
             $colorbox_user_path = $system->getStr('public_path', false) . '/colorbox/themes/';
             $colorbox_user_url  = $system->getStr('public_url', false) . '/colorbox/themes/';
         } else {
-            $theme_path         = $system->getStr('themes_path', false) . '/' . $system->getStr('theme', false);
-            $colorbox_user_path = $theme_path . '/colorbox/themes/';
+            $colorbox_user_path = $system->getStr('themes_path', false) . '/' . $system->getStr('theme', false) . '/colorbox/themes/';
             $colorbox_user_url  = App::blog()->getQmarkURL() . 'tf=/colorbox/themes/';
         }
 
