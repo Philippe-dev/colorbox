@@ -61,12 +61,12 @@ class Frontend
         } else {
             $theme_path         = $system->getStr('themes_path', false) . '/' . $system->getStr('theme', false);
             $colorbox_user_path = $theme_path . '/colorbox/themes/';
-            $colorbox_user_url  = App::blog()->url() . '?tf=' . $system->getStr('theme_url', false) . '/colorbox/themes/';
+            $colorbox_user_url  = App::blog()->getQmarkURL() . 'tf=/colorbox/themes/';
         }
 
         if (file_exists(Path::fullFromRoot($colorbox_user_path . $user_css, DC_ROOT))) {
             echo
-            '<link rel="stylesheet" type="text/css" href="' . $colorbox_user_url . $user_css . '">' . "\n";
+            '<link rel="stylesheet" href="' . $colorbox_user_url . $user_css . '">' . "\n";
         }
     }
 
