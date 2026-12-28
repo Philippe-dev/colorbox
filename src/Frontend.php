@@ -87,7 +87,7 @@ class Frontend
         '<script>' . "\n" .
         "//<![CDATA[\n";
 
-        $selectors = '.post' . ($settings->colorbox_selectors !== '' ? ',' . $settings->colorbox_selectors : '');
+        $selectors = '.post' . ($settings->getStr('colorbox_selectors', false) !== '' ? ',' . $settings->getStr('colorbox_selectors', false) : '');
 
         echo
         '$(function () {' . "\n" .
@@ -156,13 +156,13 @@ class Frontend
 
         foreach (unserialize($settings->colorbox_advanced) as $k => $v) {
             if ($v === '') {
-                if ($k == 'title' && $settings->colorbox_legend == 'alt') {
+                if ($k == 'title' && $settings->getStr('colorbox_legend', false) == 'alt') {
                     $opts[] = $k . ': function(){return $(this).find(\'img\').attr(\'alt\');}';
-                } elseif ($k == 'title' && $settings->colorbox_legend == 'title') {
+                } elseif ($k == 'title' && $settings->getStr('colorbox_legend', false) == 'title') {
                     $opts[] = $k . ': function(){return $(this).attr(\'title\');}';
-                } elseif ($k == 'title' && $settings->colorbox_legend == 'description') {
+                } elseif ($k == 'title' && $settings->getStr('colorbox_legend', false) == 'description') {
                     $opts[] = $k . ': function(){if ($(this).parent().prop(\'tagName\') === \'FIGURE\'){return $(this).next(\'figcaption\').text();} else return $(this).find(\'img\').attr(\'alt\');}';
-                } elseif ($k == 'title' && $settings->colorbox_legend == 'none') {
+                } elseif ($k == 'title' && $settings->getStr('colorbox_legend', false) == 'none') {
                     $opts[] = $k . ': \'\'';
                 } else {
                     $opts[] = $k . ': false';
