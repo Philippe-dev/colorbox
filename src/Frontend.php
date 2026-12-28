@@ -57,7 +57,7 @@ class Frontend
         $system   = App::blog()->settings()->get('system');
         $user_css = $settings->colorbox_theme . '/colorbox_user.css';
 
-        if ($settings->getBool('colorbox_user_files', true)) {
+        if ($settings->getBool('colorbox_user_files', false)) {
             $colorbox_user_path = $system->getStr('public_path', false) . '/colorbox/themes/';
             $colorbox_user_url  = $system->getStr('public_url', false) . '/colorbox/themes/';
         } else {
