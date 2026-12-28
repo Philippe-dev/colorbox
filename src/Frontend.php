@@ -78,9 +78,8 @@ class Frontend
         // Settings
         $settings = My::settings();
 
-        $icon_name   = 'zoom.png';
-        $icon_width  = '16';
-        $icon_height = '16';
+        $icon_width  = 16;
+        $icon_height = 16;
         $url         = App::blog()->getQmarkURL() . 'pf=' . My::id();
 
         echo
@@ -100,7 +99,7 @@ class Frontend
                 '$(this).find(\'a[href$=".jpg"],a[href$=".jpeg"],a[href$=".bmp"],a[href$=".png"],a[href$=".gif"],a[href$=".webp"],a[href$=".avif"],' .
                 'a[href$=".JPG"],a[href$=".JPEG"],a[href$=".BMP"],a[href$=".PNG"],a[href$=".GIF"],a[href$=".WEBP"],a[href$=".AVIF"]\').attr("rel", "colorbox-"+count);' . "\n";
 
-        if ($settings->getBool('colorbox_zoom_icon_permanent', true)) {
+        if ($settings->getBool('colorbox_zoom_icon_permanent', false)) {
             echo
             '$(this).find("a.colorbox_zoom").each(function(){' . "\n" .
                 'var p = $(this).find("img");' . "\n" .
@@ -112,7 +111,7 @@ class Frontend
                     'var parentleft = offsetparent.left;' . "\n" .
                     'var top = offset.top-parenttop;' . "\n";
 
-            if ($settings->colorbox_position) {
+            if ($settings->getBool('colorbox_position', false)) {
                 echo 'var left = offset.left-parentleft;' . "\n";
             } else {
                 echo 'var left = offset.left-parentleft+p.outerWidth()-' . $icon_width . ';' . "\n";
@@ -123,7 +122,7 @@ class Frontend
             '});' . "\n";
         }
 
-        if ($settings->colorbox_zoom_icon && ! $settings->colorbox_zoom_icon_permanent) {
+        if ($settings->getBool('colorbox_zoom_icon', false) && !$settings->getBool('colorbox_zoom_icon_permanent', false)) {
             echo
             '$(\'body\').prepend(\'<img id="colorbox_magnify" style="display:block;padding:0;margin:0;z-index:10;width:' . $icon_width . 'px;height:' . $icon_height . 'px;position:absolute;top:0;left:0;display:none;" src="' . My::fileURL('/themes/' . $settings->colorbox_theme) . '/images/zoom.png" alt="">\');' . "\n" .
             '$(\'img#colorbox_magnify\').on(\'click\', function ()' . "\n" .
@@ -141,7 +140,7 @@ class Frontend
                 'p.addClass(\'colorbox_hovered\');' . "\n" .
                 'var offset = p.offset();' . "\n";
 
-            if (! $settings->colorbox_position) {
+            if (!$settings->getBool('colorbox_position', false) && $settings->getBool('colorbox_zoom_icon_permanent', false)) {
                 echo '$(\'img#colorbox_magnify\').css({\'top\' : offset.top, \'left\' : offset.left+p.outerWidth()-' . $icon_width . '});' . "\n";
             } else {
                 echo '$(\'img#colorbox_magnify\').css({\'top\' : offset.top, \'left\' : offset.left});' . "\n";
