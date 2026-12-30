@@ -148,7 +148,7 @@ class Frontend
         $opts   = [];
         $legend = $settings->getStr('colorbox_legend', false);
 
-        foreach (unserialize($settings->colorbox_advanced) as $k => $v) {
+        foreach (unserialize($settings->getStr('colorbox_advanced', false)) as $k => $v) {
             if ($v === '') {
                 if ($k == 'title' && $legend == 'alt') {
                     $opts[] = $k . ': function(){return $(this).find(\'img\').attr(\'alt\');}';
