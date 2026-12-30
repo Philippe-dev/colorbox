@@ -17,9 +17,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Colorbox',
         'A lightweight customizable lightbox',
         'Philippe aka amalgame and Tomtom',
-        '7.3',
+        '7.4',
         [
-            'date'        => '2026-12-28T00:00:08+0100',
+            'date'        => '2026-12-30T00:00:08+0100',
             'requires'    => [['core', '2.40']],
             'permissions' => 'My',
             'type'        => 'plugin',

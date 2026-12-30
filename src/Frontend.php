@@ -80,7 +80,6 @@ class Frontend
 
         $icon_width  = 16;
         $icon_height = 16;
-        $url         = App::blog()->getQmarkURL() . 'pf=' . My::id();
 
         echo
         My::jsLoad('jquery.colorbox.min.js') .
@@ -88,81 +87,76 @@ class Frontend
         "//<![CDATA[\n";
 
         $selectors = '.post' . ($settings->getStr('colorbox_selectors', false) !== '' ? ',' . $settings->getStr('colorbox_selectors', false) : '');
+        $iconUrl   = My::fileURL('/themes/' . $settings->colorbox_theme) . '/images/zoom.png';
+        $permanent = $settings->getBool('colorbox_zoom_icon_permanent', false);
+        $iconLeft  = $settings->getBool('colorbox_position', false);
 
         echo
         '$(function () {' . "\n" .
-            'var count = 0; ' .
-            '$("' . $selectors . '").each(function() {' . "\n" .
-                'count++;' . "\n" .
-                '$(this).find(\'a[href$=".jpg"],a[href$=".jpeg"],a[href$=".bmp"],a[href$=".png"],a[href$=".gif"],a[href$=".webp"],a[href$=".avif"],' .
-                'a[href$=".JPG"],a[href$=".JPEG"],a[href$=".BMP"],a[href$=".PNG"],a[href$=".GIF"],a[href$=".WEBP"],a[href$=".AVIF"]\').addClass("colorbox_zoom");' . "\n" .
-                '$(this).find(\'a[href$=".jpg"],a[href$=".jpeg"],a[href$=".bmp"],a[href$=".png"],a[href$=".gif"],a[href$=".webp"],a[href$=".avif"],' .
-                'a[href$=".JPG"],a[href$=".JPEG"],a[href$=".BMP"],a[href$=".PNG"],a[href$=".GIF"],a[href$=".WEBP"],a[href$=".AVIF"]\').attr("rel", "colorbox-"+count);' . "\n";
+        '$("' . $selectors . '").each(function (index) {' . "\n" .
+            'var links = $(this).find("a[href]").filter(function () {' . "\n" .
+                'return /\.(jpe?g|bmp|png|gif|webp|avif)$/i.test($(this).attr("href"));' . "\n" .
+            '}).addClass("colorbox_zoom").attr("rel", "colorbox-" + (index + 1));' . "\n";
 
-        if ($settings->getBool('colorbox_zoom_icon_permanent', false)) {
-            echo
-            '$(this).find("a.colorbox_zoom").each(function(){' . "\n" .
-                'var p = $(this).find("img");' . "\n" .
-                'if (p.length != 0){' . "\n" .
-                    'var offset = p.offset();' . "\n" .
-                    'var parent = p.offsetParent();' . "\n" .
-                    'var offsetparent = parent.offset();' . "\n" .
-                    'var parenttop = offsetparent.top;' . "\n" .
-                    'var parentleft = offsetparent.left;' . "\n" .
-                    'var top = offset.top-parenttop;' . "\n";
-
-            if ($settings->getBool('colorbox_position', false)) {
-                echo 'var left = offset.left-parentleft;' . "\n";
-            } else {
-                echo 'var left = offset.left-parentleft+p.outerWidth()-' . $icon_width . ';' . "\n";
+        if ($permanent) {
+            $left = 'offset.left - parent.left';
+            if (!$iconLeft) {
+                $left .= ' + img.outerWidth() - ' . $icon_width;
             }
 
-            echo '$(this).append("<span style=\"z-index:10;width:' . $icon_width . 'px;height:' . $icon_height . 'px;top:' . '"+top+"' . 'px;left:' . '"+left+"' . 'px;background: url(' . My::fileURL('/themes/' . $settings->colorbox_theme) . '/images/zoom.png) top left no-repeat; position:absolute;\"></span>");' . "\n" .
-                '}' . "\n" .
+            echo
+            'links.each(function () {' . "\n" .
+                'var img = $(this).find("img");' . "\n" .
+                'if (!img.length) return;' . "\n" .
+                'var offset = img.offset();' . "\n" .
+                'var parent = img.offsetParent().offset();' . "\n" .
+                '$("<span>").css({' . "\n" .
+                    'position: "absolute",' . "\n" .
+                    'zIndex: 10,' . "\n" .
+                    'width: ' . $icon_width . ',' . "\n" .
+                    'height: ' . $icon_height . ',' . "\n" .
+                    'top: offset.top - parent.top,' . "\n" .
+                    'left: ' . $left . ',' . "\n" .
+                    'background: "url(' . $iconUrl . ') top left no-repeat"' . "\n" .
+                '}).appendTo(this);' . "\n" .
             '});' . "\n";
         }
 
-        if ($settings->getBool('colorbox_zoom_icon', false) && !$settings->getBool('colorbox_zoom_icon_permanent', false)) {
-            echo
-            '$(\'body\').prepend(\'<img id="colorbox_magnify" style="display:block;padding:0;margin:0;z-index:10;width:' . $icon_width . 'px;height:' . $icon_height . 'px;position:absolute;top:0;left:0;display:none;" src="' . My::fileURL('/themes/' . $settings->colorbox_theme) . '/images/zoom.png" alt="">\');' . "\n" .
-            '$(\'img#colorbox_magnify\').on(\'click\', function ()' . "\n" .
-                '{ ' . "\n" .
-                    '$("a.colorbox_zoom img.colorbox_hovered").click(); ' . "\n" .
-                    '$("a.colorbox_zoom img.colorbox_hovered").removeClass(\'colorbox_hovered\');' . "\n" .
-                '});' . "\n" .
-                '$(\'a.colorbox_zoom img\').on(\'click\', function ()' . "\n" .
-                '{ ' . "\n" .
-                    '$(this).removeClass(\'colorbox_hovered\');' . "\n" .
-                '});' . "\n" .
-                '$("a.colorbox_zoom img").hover(function(){' . "\n" .
+        // End of the loop over the selectors
+        echo '});' . "\n";
 
-                'var p = $(this);' . "\n" .
-                'p.addClass(\'colorbox_hovered\');' . "\n" .
-                'var offset = p.offset();' . "\n";
-
-            if (!$settings->getBool('colorbox_position', false) && $settings->getBool('colorbox_zoom_icon_permanent', false)) {
-                echo '$(\'img#colorbox_magnify\').css({\'top\' : offset.top, \'left\' : offset.left+p.outerWidth()-' . $icon_width . '});' . "\n";
-            } else {
-                echo '$(\'img#colorbox_magnify\').css({\'top\' : offset.top, \'left\' : offset.left});' . "\n";
+        if ($settings->getBool('colorbox_zoom_icon', false) && !$permanent) {
+            $hoverLeft = 'offset.left';
+            if (!$iconLeft) {
+                $hoverLeft .= ' + img.outerWidth() - ' . $icon_width;
             }
+
             echo
-            '$(\'img#colorbox_magnify\').show();' . "\n" .
-            '},function(){' . "\n" .
-                'var p = $(this);' . "\n" .
-                'p.removeClass(\'colorbox_hovered\');' . "\n" .
-                '$(\'img#colorbox_magnify\').hide();' . "\n" .
+            'var magnify = $(\'<img id="colorbox_magnify" style="display:none;pointer-events:none;padding:0;margin:0;z-index:10;width:' . $icon_width . 'px;height:' . $icon_height . 'px;position:absolute;top:0;left:0;" src="' . $iconUrl . '" alt="">\').prependTo("body");' . "\n" .
+            '$("a.colorbox_zoom img").on("click", function () {' . "\n" .
+                '$(this).removeClass("colorbox_hovered");' . "\n" .
+            '}).hover(function () {' . "\n" .
+                'var img = $(this).addClass("colorbox_hovered");' . "\n" .
+                'var offset = img.offset();' . "\n" .
+                'magnify.css({top: offset.top, left: ' . $hoverLeft . '}).show();' . "\n" .
+            '}, function () {' . "\n" .
+                '$(this).removeClass("colorbox_hovered");' . "\n" .
+                'magnify.hide();' . "\n" .
             '});' . "\n";
         }
+
+        $opts   = [];
+        $legend = $settings->getStr('colorbox_legend', false);
 
         foreach (unserialize($settings->colorbox_advanced) as $k => $v) {
             if ($v === '') {
-                if ($k == 'title' && $settings->getStr('colorbox_legend', false) == 'alt') {
+                if ($k == 'title' && $legend == 'alt') {
                     $opts[] = $k . ': function(){return $(this).find(\'img\').attr(\'alt\');}';
-                } elseif ($k == 'title' && $settings->getStr('colorbox_legend', false) == 'title') {
+                } elseif ($k == 'title' && $legend == 'title') {
                     $opts[] = $k . ': function(){return $(this).attr(\'title\');}';
-                } elseif ($k == 'title' && $settings->getStr('colorbox_legend', false) == 'description') {
+                } elseif ($k == 'title' && $legend == 'description') {
                     $opts[] = $k . ': function(){if ($(this).parent().prop(\'tagName\') === \'FIGURE\'){return $(this).next(\'figcaption\').text();} else return $(this).find(\'img\').attr(\'alt\');}';
-                } elseif ($k == 'title' && $settings->getStr('colorbox_legend', false) == 'none') {
+                } elseif ($k == 'title' && $legend == 'none') {
                     $opts[] = $k . ': \'\'';
                 } else {
                     $opts[] = $k . ': false';
@@ -181,7 +175,6 @@ class Frontend
         }
 
         echo
-        "});\n" .
         '$("a[rel*=\'colorbox-\']").colorbox({' . implode(",\n", $opts) . '});' . "\n" .
         "});\n" .
         "\n//]]>\n" .
