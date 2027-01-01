@@ -6,7 +6,7 @@
 
 #cboxOverlay{background: #4a462e;}
 
-#colorbox{}
+#colorbox{outline:0;}
     #cboxContent{background:transparent;padding:10px;}
         #cboxLoadedContent{background:transparent;padding-bottom:25px;}
 		#cboxTitle{font: 10px Verdana, Helvetica, sans-serif;font-weight: bold;position:absolute;bottom:0; left:10px;right:10px;margin:0 auto; padding:10px 90px 0 90px;text-align:left;min-height:25px;line-height:120%;text-align:center;background:#fff;color:#999999;}		
