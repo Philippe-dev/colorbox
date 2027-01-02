@@ -9,13 +9,13 @@
 #colorbox{outline:0;}
     #cboxContent{background:transparent;padding:10px;}
         #cboxLoadedContent{background:transparent;padding-bottom:25px;}
-		#cboxTitle{font: 10px Verdana, Helvetica, sans-serif;font-weight: bold;position:absolute;bottom:0; left:10px;right:10px;margin:0 auto; padding:10px 90px 0 90px;text-align:left;min-height:25px;line-height:120%;text-align:center;background:#fff;color:#999999;}		
+		#cboxTitle{font: 16px Verdana, Helvetica, sans-serif;font-weight: bold;position:absolute;bottom:5px; left:10px;right:10px;margin:0 auto; padding:5px 90px 5px 90px;text-align:left;min-height:25px;line-height:120%;text-align:center;background:#fff;color:#999999;}		
 		#cboxCurrent{position:absolute; bottom:10px; left:20px;margin:0; line-height:120%;background:transparent;font: 12px Verdana, Helvetica, sans-serif;color:#999999;}
         #cboxSlideshow{position:absolute; bottom:10px; left:90px;margin:0; line-height:120%;padding:0 0 0 5px;background:transparent;font: 12px Verdana, Helvetica, sans-serif;color:#999999;}
 		
 		/* these elements are buttons, and may need to have additional styles reset to avoid unwanted base styles */
 		
-		#cboxPrevious, #cboxNext, #cboxSlideshow, #cboxClose {border:0; padding:0; margin:0; overflow:visible;  position:absolute; bottom:-29px; background:transparent; width:23px; height:23px; text-indent:-9999px;}
+		#cboxPrevious, #cboxNext, #cboxSlideshow, #cboxClose {border:0; padding:0; margin:0; overflow:visible;  position:absolute; bottom:10px; background:transparent; /*! width:23px; */ /*! height:23px; */ /*! text-indent:-9999px; */font-size: 16px;font-weight: normal;}
 		
 		/* avoid outlines on :active (mouseclick), but preserve outlines on :focus (tabbed navigating) */
 		
