@@ -169,7 +169,7 @@ class Manage
             '});' .
             '</script>' .
             '<style type="text/css">' .
-                '#thumbnail { border: 1px solid #ccc; padding: 0.1em; max-width:50%;}' .
+                '#thumbnail { border: 1px solid #ccc; padding: 0.1em;}' .
             '</style>'
         );
 
