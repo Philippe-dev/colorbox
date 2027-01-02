@@ -163,13 +163,13 @@ class Manage
             '<script>' .
             '$(document).ready(function() {' .
                 '$("input[type=radio][name=colorbox_theme]").click(function() {' .
-                    'const url = `themes/${$(this).attr("value")}/images/thumbnail.jpg`;' .
+                    'const url = `themes/${$(this).attr("value")}/images/thumbnail.png`;' .
                     '$("img#thumbnail").attr("src", `' . My::fileURL('${url}') . '` );' .
                 '});' .
             '});' .
             '</script>' .
             '<style type="text/css">' .
-                '#thumbnail { border: 1px solid #ccc; padding: 0.1em}' .
+                '#thumbnail { border: 1px solid #ccc; padding: 0.1em; max-width:50%;}' .
             '</style>'
         );
 
@@ -206,7 +206,7 @@ class Manage
             ]);
         }
 
-        $thumb_url = My::fileURL('/themes/' . $settings->colorbox_theme . '/images/thumbnail.jpg');
+        $thumb_url = My::fileURL('/themes/' . $settings->colorbox_theme . '/images/thumbnail.png');
 
         //Modal window tab
         echo
@@ -231,7 +231,7 @@ class Manage
                         ->legend((new Legend(__('Theme'))))
                         ->fields([
                             (new Div())
-                            ->class(['two-boxes', 'odd'])
+                            ->class(['odd'])
                             ->items([
                                 (new Para())
                                 ->class('classic')
@@ -241,7 +241,7 @@ class Manage
                                 ]),
                             ]),
                             (new Div())
-                            ->class(['two-boxes', 'even'])
+                            ->class(['even'])
                             ->items([
                                 (new Para())
                                     ->items([

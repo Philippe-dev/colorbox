@@ -1,6 +1,6 @@
 # Colorbox
 
-![Release 7.5](https://img.shields.io/badge/Release-7.5-b7d7ee)
+![Release 7.6](https://img.shields.io/badge/Release-7.6-b7d7ee)
 ![MIT License](https://img.shields.io/badge/License-MIT-a5cc52)
 ![Dotclear 2.40](https://img.shields.io/badge/Dotclear-2.40-137bbb)
 
